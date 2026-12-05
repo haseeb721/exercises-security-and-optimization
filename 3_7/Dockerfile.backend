@@ -1,0 +1,10 @@
+FROM golang:1.24-alpine
+WORKDIR /myproject
+COPY code/example-backend/ ./
+RUN go build -o server .
+ENV PORT=8080
+ENV REQUEST_ORIGIN=http://localhost:5001
+RUN adduser -D -u 10001 appuser && chown -R appuser:appuser /myproject
+USER appuser
+EXPOSE 8080
+CMD ["./server"]

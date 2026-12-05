@@ -1,0 +1,19 @@
+name: Deploy to cloud
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: Deploy the app to the cloud
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # This job calls the deploy hook of the cloud service where the
+      # app from exercise 1.16 runs. The hook URL is stored as a secret
+      # because it lets anyone trigger a deploy.
+      - name: Trigger cloud deploy
+        run: curl -fsSL -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
