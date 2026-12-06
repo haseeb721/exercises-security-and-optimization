@@ -21,6 +21,7 @@ is watchtower.yml. Run it on the machine where the app should run:
 docker compose -f watchtower.yml up -d
 ```
 
-I checked the app image builds and runs on this machine, but the
-workflow itself has not run yet, because the Docker Hub secrets are
-not set up.
+The workflow has run and is green, and the image
+haseeb720/express-app:latest is live on Docker Hub. The first runs
+failed at the Docker Hub login step because the stored secrets were
+wrong, but after a fresh token and updated secrets the run passed.
